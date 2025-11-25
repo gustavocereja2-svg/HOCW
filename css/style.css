@@ -1,0 +1,446 @@
+/* IMPORTAÇÃO DAS FONTES */
+@import url('https://fonts.googleapis.com/css2?family=Jura:wght@400;700&family=Lexend+Deca:wght@300;400;700&display=swap');
+
+/* VARIÁVEIS DE CORES E TEMA */
+:root {
+    /* Cores do Manual */
+    --azul-limpo: #0a5599;
+    --laranja-mvp: #f66e06;
+    --rosa-unicornio: #f01f5c;
+    --rosa-beta: #f012d1;
+    --roxo-senior: #843f99;
+    --modo-escuro: #05001f;
+    --nuvem-privada: #e6eeff;
+    --branco-puro: #ffffff;
+
+    /* Gradiente Obrigatório 45º */
+    --gradiente-hoc: linear-gradient(45deg, #0a5599, #843f99, #f012d1, #f01f5c, #f66e06);
+
+    /* Variáveis do Tema (Claro) */
+    --bg-body: var(--nuvem-privada);
+    --bg-surface: var(--branco-puro); /* Fundo de cards e forms */
+    --text-primary: var(--modo-escuro);
+    --text-secondary: var(--azul-limpo);
+    --nav-bg: rgba(230, 238, 255, 0.90);
+    --border-color: rgba(10, 85, 153, 0.15);
+    --input-bg: #f4f8ff;
+    --shadow-card: 0 10px 30px rgba(10, 85, 153, 0.1);
+}
+
+/* TEMA ESCURO */
+[data-theme="dark"] {
+    --bg-body: var(--modo-escuro);
+    --bg-surface: rgba(255, 255, 255, 0.03); /* Glassmorphism sutil */
+    --text-primary: var(--nuvem-privada);
+    --text-secondary: var(--nuvem-privada);
+    --nav-bg: rgba(5, 0, 31, 0.90);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --input-bg: rgba(0, 0, 0, 0.3);
+    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* RESET E BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, transform 0.3s ease;
+}
+
+body {
+    font-family: 'Lexend Deca', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Jura', sans-serif;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+/* NAVBAR */
+header {
+    background-color: var(--nav-bg);
+    padding: 0.8rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    border-image: var(--gradiente-hoc) 1;
+    backdrop-filter: blur(3px);
+}
+
+/* Logo como Imagem */
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    height: 40px;
+    width: auto;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+/* Lógica de Troca: */
+.logo-principal {
+    display: block;
+}
+
+.logo-negativo {
+    display: none;
+}
+
+/* No Modo Escuro, invertemos a lógica */
+[data-theme="dark"] .logo-principal {
+    display: none;
+}
+
+[data-theme="dark"] .logo-negativo {
+    display: block;
+}
+
+
+/* --- FOOTER SOCIAL --- */
+footer {
+    background-color: var(--modo-escuro);
+    color: var(--nuvem-privada);
+    text-align: center;
+    padding: 3rem 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--nuvem-privada);
+    transition: fill 0.3s ease;
+}
+
+/* Hover com o gradiente da marca */
+.social-icon:hover {
+    background: var(--branco-puro);
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(240, 31, 92, 0.4);
+}
+
+.social-icon:hover svg {
+    fill: url(#gradiente-instagram); /* Referência ao ID do gradiente SVG inline */
+}
+
+/* Fallback se o SVG não suportar fill url */
+.social-icon:hover svg path {
+    fill: #f01f5c; 
+}
+
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 5px 0;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background: var(--gradiente-hoc);
+    transition: width 0.3s;
+    border-radius: 2px;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* BOTÃO TOGGLE THEME */
+.theme-switch {
+    background: transparent;
+    border: 2px solid var(--text-primary);
+    border-radius: 20px;
+    width: 46px;
+    height: 24px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    opacity: 0.5;
+}
+.theme-switch:hover { opacity: 1; }
+
+.theme-switch::before {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    left: 3px;
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+[data-theme="dark"] .theme-switch::before {
+    transform: translateX(22px);
+    background: var(--rosa-unicornio);
+}
+
+/* --- BOTÕES MODERNOS --- */
+.btn-primary {
+    background: var(--gradiente-hoc);
+    color: white;
+    padding: 14px 36px;
+    border: none;
+    border-radius: 50px; /* Pill shape moderno */
+    text-decoration: none;
+    font-weight: 700;
+    font-family: 'Jura', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(240, 31, 92, 0.3); /* Glow colorido suave */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(240, 31, 92, 0.5);
+    filter: brightness(1.1);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+/* HERO SECTION */
+.hero {
+    position: relative;
+    height: 85vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--nuvem-privada);
+}
+
+.carousel-item {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out, transform 8s linear;
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    transform: scale(1);
+}
+.carousel-item.active {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.hero-overlay {
+    background: linear-gradient(180deg, rgba(5,0,31,0.7) 0%, rgba(5,0,31,0.9) 100%);
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;
+}
+
+.hero-content {
+    position: relative; z-index: 1; max-width: 800px; padding: 0 20px;
+}
+.hero-content h1 { font-size: 3.5rem; margin-bottom: 1.5rem; text-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+.hero-content p { font-size: 1.25rem; margin-bottom: 2.5rem; opacity: 0.9; }
+
+/* SEÇÕES GERAIS */
+section { padding: 5rem 5%; }
+
+/* --- CONTAINERS DE SEÇÃO (Organização) --- */
+.section-block {
+    background: var(--bg-surface);
+    border-radius: 16px;
+    padding: 3rem;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+    /* Define uma borda base transparente para manter o alinhamento */
+    border: 1px solid var(--border-color); 
+}
+
+/* Estilo para startups */
+.section-block.border-laranja {
+    border-left: 8px solid var(--laranja-mvp);
+}
+
+/* Estilo para corporativo */
+.section-block.border-roxo {
+    border-right: 8px solid var(--roxo-senior);
+}
+
+/* Ajuste modo escuro */
+[data-theme="dark"] .section-block {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Cards Pequenos */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.card {
+    background: var(--bg-surface);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s ease, border-color 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--rosa-unicornio);
+}
+
+.text-destaque { color: var(--azul-limpo); }
+[data-theme="dark"] .text-destaque { color: var(--rosa-beta); }
+
+/* --- FORMULÁRIO MODERNO (Dark/Light) --- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+form {
+    background: var(--bg-surface);
+    padding: 2.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    opacity: 0.9;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: 'Lexend Deca', sans-serif;
+    font-size: 1rem;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    transition: all 0.3s;
+}
+
+form input:focus, form textarea:focus {
+    outline: none;
+    border-color: var(--rosa-unicornio); /* Cor vibrante no foco */
+    box-shadow: 0 0 0 3px rgba(240, 31, 92, 0.1);
+    background-color: var(--bg-surface);
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--modo-escuro);
+    color: var(--nuvem-privada);
+    text-align: center;
+    padding: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* SCROLL REVEAL */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero-content h1 { font-size: 2.2rem; }
+    header { flex-direction: column; gap: 15px; }
+    .nav-container { flex-direction: column; gap: 15px; }
+    .section-block { padding: 1.5rem; }
+}
+
+/* --- MAPA DO GOOGLE --- */
+.map-container iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    transition: filter 0.3s ease;
+}
+
+/* Ajuste mapa no Modo Escuro */
+[data-theme="dark"] .map-container iframe {
+    filter: invert(90%) hue-rotate(180deg) brightness(0.85) contrast(0.9);
+}

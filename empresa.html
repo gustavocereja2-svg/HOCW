@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Hoc Works</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <a href="index.html" class="logo-wrapper">
+        <!-- Logo para Modo Claro (Fundo Branco) -->
+        <img src="img/logo-principal.svg" alt="Hoc Works" class="logo-img logo-principal">
+        
+        <!-- Logo para Modo Escuro (Fundo Preto/Azul) -->
+        <img src="img/logo-negativo.svg" alt="Hoc Works" class="logo-img logo-negativo">
+    </a>
+    
+    <div class="nav-container">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="empresa.html">Empresa</a></li>
+                <li><a href="solucoes.html">Soluções</a></li>
+                <li><a href="contato.php">Contato</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-switch" aria-label="Alternar Tema"></button>
+    </div>
+</header>
+
+    <section class="reveal">
+        <div class="contact-grid">
+            <div>
+                <h1 class="text-destaque">Quem Somos</h1>
+                <h3 style="font-weight: 300; margin-bottom: 2rem;">Inovação Construída em Parceria</h3>
+                <p>A Hoc Works nasceu de uma premissa simples: a tecnologia não deve ser uma barreira, mas sim uma ponte.</p>
+                <br>
+                <p>Nossa personalidade é <strong>mentora, didática e visionária</strong>. Isso significa que não entregamos apenas software; entregamos entendimento. Democratizamos o acesso a ferramentas de ponta, permitindo que desde startups em garagem até multinacionais alcancem seus futuros desejados.</p>
+            </div>
+            <div>
+                <img src="img/empresa-equipe.jpg" alt="Equipe Hoc Works" style="width: 100%; border-radius: 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+            </div>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <div class="card-container">
+            <div class="card" style="border-top-color: var(--azul-limpo); text-align: center;">
+                <h2 style="color: var(--azul-limpo);">Missão</h2>
+                <p>Democratizar a inovação através de ferramentas tecnológicas escaláveis e acessíveis.</p>
+            </div>
+            <div class="card" style="border-top-color: var(--rosa-unicornio); text-align: center;">
+                <h2 style="color: var(--rosa-unicornio);">Visão</h2>
+                <p>Ser a parceira estratégica referência em adaptar a complexidade tecnológica à realidade de cada negócio.</p>
+            </div>
+            <div class="card" style="border-top-color: var(--roxo-senior); text-align: center;">
+                <h2 style="color: var(--roxo-senior);">Valores</h2>
+                <p>Parceria, Escalabilidade, Clareza e Inovação Acessível.</p>
+            </div>
+        </div>
+    </section>
+
+<footer>
+    <!-- Container do Ícone Social -->
+    <div class="social-links">
+        <a href="https://instagram.com/hocworks" target="_blank" class="social-icon" aria-label="Siga-nos no Instagram">
+            <!-- SVG do Instagram -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                <!-- Definição do Gradiente para o Hover -->
+                <defs>
+                    <linearGradient id="gradiente-instagram" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#f66e06;stop-opacity:1" /> <!-- Laranja MVP -->
+                        <stop offset="50%" style="stop-color:#f01f5c;stop-opacity:1" /> <!-- Rosa Unicórnio -->
+                        <stop offset="100%" style="stop-color:#843f99;stop-opacity:1" /> <!-- Roxo Sênior -->
+                    </linearGradient>
+                </defs>
+                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+            </svg>
+        </a>
+    </div>
+
+    <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;">
+        &copy; 2025 Hoc Works. Construindo o amanhã do seu negócio, hoje.
+    </p>
+</footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

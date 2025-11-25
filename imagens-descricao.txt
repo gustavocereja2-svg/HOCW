@@ -1,0 +1,7 @@
+banner1.jpg — Home (Carrossel 1); Imagem de uma equipe diversa ao redor de uma mesa com laptops, apontando para um monitor, transmitindo colaboração e parceria.
+banner2.jpg — Home (Carrossel 2); Close detalhado de código em uma tela escura com luzes em tons de azul e roxo (cyberpunk sutil), representando a "Beleza do Código" e tecnologia profunda.
+banner3.jpg — Home (Carrossel 3); Uma imagem abstrata de conexões de rede brilhantes conectando pontos globais, simbolizando escalabilidade e expansão.
+empresa-equipe.jpg — Página Empresa; Foto lifestyle de desenvolvedores e gestores conversando em um ambiente moderno, clean e bem iluminado, reforçando a personalidade "humana" e "mentora".
+solucoes-startup.jpg — Soluções (Startups); Uma pessoa jovem focada, trabalhando em um laptop em um ambiente de coworking dinâmico, representando agilidade e foco no produto.
+solucoes-corp.jpg — Soluções (Corporativo); Imagem de uma sala de reunião de vidro em um prédio alto, com executivos analisando gráficos em tablets, transmitindo seriedade e estratégia.
+contato-map.jpg — Contato; Uma fotografia arquitetônica de um prédio moderno com vidros reflexivos sob um céu azul (ou entardecer com tons laranjas), representando a sede da empresa.
